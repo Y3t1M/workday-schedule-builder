@@ -185,7 +185,7 @@
         ['CSCE 31203','Algorithms','001','TTh','09:30','10:45',3,10,'CSCE 23003','Computer Science Core','JBHT 239','A. Wu']
       ], credits:15},
     marcus:{
-      id:'010173659', initials:'M', example:'PSYC 40103', minHours:120, totalHours:120, registrationOpens:'11/02/2026, 8:00 AM',
+      id:'010173659', initials:'M', example:'PSYC 40103', minHours:120, totalHours:120, registrationOpens:'11/04/2026, 8:00 AM',
       student:{name:'Marcus', year:'Senior', program:'BA', degree:'Bachelor of Arts in Psychology',
         majors:[{name:'Psychology', conc:'Clinical and Counseling'}], minor:'Sociology', minorShort:'Sociology',
         catalog:'2023-24', expectedGrad:'May 2027', college:'Fulbright College of Arts and Sciences',
@@ -261,10 +261,24 @@
     next(){ const n=KEYS[(KEYS.indexOf(key)+1)%KEYS.length]; try{ localStorage.setItem('sb-student',n); sessionStorage.removeItem('sb-state'); }catch(e){} const u=new URL(location.href); u.searchParams.delete('student'); u.hash='start'; location.replace(u.toString()); setTimeout(()=>location.reload(),50); }};
   if(key==='hudson') return;
   const p=P[key];
-  Object.assign(D,{student:p.student, requirements:p.requirements, sections:S(p.sections), registrationOpens:p.registrationOpens});
+  Object.assign(D,{student:p.student, requirements:p.requirements, sections:S(p.sections), registrationOpens:p.registrationOpens, registrationSubmitted:p.registrationOpens.replace(/:00 /,':02 ')});
   D.defaultPrefs=Object.assign({},D.defaultPrefs,{credits:p.credits, sentence:''});
   SB_DERIVE(D); D.minHours=p.minHours; D.totalHours=p.totalHours; D.lookupExample=p.example;
   if(window.DEMO_STUDENT){ DEMO_STUDENT.name=p.student.name; DEMO_STUDENT.initials=p.initials; DEMO_STUDENT.id=p.id; }
-  const fix=()=>document.querySelectorAll('.wd-avatar').forEach(a=>{ if(a.textContent.trim().length<=2) a.textContent=p.initials; });
+  const reg=p.registrationOpens, rd=reg.split(', ')[0], rt=reg.split(', ')[1];
+  const fix=()=>{
+    document.querySelectorAll('.wd-avatar').forEach(a=>{ if(a.textContent.trim().length<=2) a.textContent=p.initials; });
+    const me=document.querySelector('.wd-pop .me'); if(me){ const b=me.querySelector('b'); if(b) b.textContent=p.student.name; const sp=me.querySelectorAll('span'); if(sp[1]) sp[1].textContent='Student · '+p.id; }
+    // dates and names written into the page text
+    const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); const swaps=[['11/10/2026, 8:00 AM',reg],['11/10/2026 at 8:00 AM',rd+' at '+rt],['11/10/2026',rd]]; let n;
+    while((n=walk.nextNode())){ let t=n.nodeValue, o=t; swaps.forEach(([a,b])=>{ t=t.split(a).join(b); }); if(t!==o) n.nodeValue=t; }
+    const ap=document.getElementById('appointments'); if(ap) ap.innerHTML=`${rd}<br>${rt.replace(' ','')}<small>${D.term}</small>`;
+    // Academics: advisor, current classes, program; Hudson-only records become a pointer to the builder
+    document.querySelectorAll('.wd-kv').forEach(k=>{ if(/Simecek/.test(k.textContent)) k.innerHTML=`<b>${p.student.advisor.name}</b><span>${p.student.advisor.title} · ${p.student.advisor.office}</span>`; });
+    const cls=[...document.querySelectorAll('.wd-class')]; if(cls.length){ const ip=D.flatReqs.filter(i=>i.status==='inprogress'&&/^[A-Z]{3,4} \d{5}$/.test(i.course)); cls.forEach((c,i)=>{ if(i<ip.length) c.innerHTML=`<div><b>${ip[i].course} - ${ip[i].title.toUpperCase()}</b>Fall 2026</div><span class="u">${ip[i].h}</span>`; else c.remove(); }); }
+    document.querySelectorAll('.wd-prog-h span:last-child').forEach(h=>{ h.textContent=`University of Arkansas, Fayetteville - ${p.student.degree} (${p.student.college})`; });
+    const note=`<p class="sb-sample-note">${p.student.name} is a sample student, so this record isn't filled in. See ${p.student.name}'s worksheet in <a href="builder.html#needs">Degree Requirements</a>.</p>`;
+    ['courses','progress','notes'].forEach(id=>{ const sec=document.getElementById(id); if(!sec) return; [...sec.children].forEach(ch=>{ if(!/^H2$/.test(ch.tagName)) ch.remove(); }); sec.insertAdjacentHTML('beforeend',note); });
+  };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
 })();

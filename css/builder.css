@@ -1268,3 +1268,4 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 .sb-bsact .wd-btn{min-height:44px;min-width:120px}
 .sb-bsdays .sb-day{text-decoration:none!important;color:#333!important;background:#fff!important;box-shadow:inset 0 0 0 1px #8c979f!important}
 .sb-bsdays .sb-day.on{background:#333!important;color:#fff!important;box-shadow:none!important}
+@media (hover:none){.sb-mouse-hint{display:none}}

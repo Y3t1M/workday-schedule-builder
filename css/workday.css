@@ -408,3 +408,4 @@ body.pt-hidden .pt-banner{transform:translateY(-100%);pointer-events:none}
 html:has(.wd-scrim.open),html:has(.wd-scrim.open) body{overflow:hidden}
 .wd-scrim{overscroll-behavior:contain}
 @media (max-width:720px){.wd-dialog{max-height:calc(100dvh - 24px)}}
+.sb-sample-note{font-size:14px;line-height:20px;color:#5e6a75;background:#f6f7f8;border:1px solid #dfe2e6;border-radius:8px;padding:14px 16px}

@@ -155,7 +155,7 @@
           <div class="sb-other ${(state.otherOpen||![12,15,18].includes(p.credits))?'':'is-hidden'}" id="otherRow"><span>Custom Credit Hours</span><button class="step" data-cred="-1" aria-label="One fewer credit hour">${icon('minus')}</button><input id="creditsNum" type="number" min="1" max="21" inputmode="numeric" value="${p.credits}" aria-label="Credit hours"><button class="step" data-cred="1" aria-label="One more credit hour">${icon('plus')}</button><span class="sb-muted">Select 1-21 credit hours. Full-time status requires at least 12.</span></div></div>
         <div class="sb-field"><label class="sb-label">Days Available <small>Select a day to mark it as unavailable</small></label><div class="sb-days">${S.DAY_ORDER.map(d=>`<button class="sb-day ${p.daysOff.includes(d)?'':'on'}" data-day="${d}" aria-pressed="${!p.daysOff.includes(d)}">${S.DAY[d]}</button>`).join('')}</div></div></div>
         <div class="sb-field sb-blocked">
-          <div class="sb-label-row"><label class="sb-label">Blocked Times <small>Select and drag to block unavailable times. Repeat to clear.<span class="sb-touch-hint"> On a phone: tap a time to block it, or tap a block to change it. Press and hold, then drag, to paint.</span></small></label><button class="wd-btn secondary sm" data-resetblocks ${(p.blocks||[]).length?'':'disabled'}>Reset</button></div>
+          <div class="sb-label-row"><label class="sb-label">Blocked Times <small><span class="sb-mouse-hint">Select and drag to block unavailable times. Repeat to clear.</span><span class="sb-touch-hint">Tap a time to block it. Tap a block to change it.</span></small></label><button class="wd-btn secondary sm" data-resetblocks ${(p.blocks||[]).length?'':'disabled'}>Reset</button></div>
           <div class="sb-blockbox">${week([], {editable:true})}
           <div class="sb-sync"><button class="sw ${p.workSync!==false?'on':''}" role="switch" aria-checked="${p.workSync!==false}" id="workSync" aria-label="Select scheduled ${w.job} hours as unavailable"></button><div><b>Select scheduled ${w.job} hours as unavailable</b></div></div></div>
         </div>
@@ -389,7 +389,7 @@
     ${pageHead('Registration Complete',null,'done')}
     <div class="sb">
       <div class="sb-card sb-success">
-        <div class="sb-done-hero">${icon('check-circle-fill')}<div><h2>You're registered for ${D.termShort}.</h2><p>All ${cur.length} course sections went through at your 11/10 appointment and your seats are held.</p></div></div>
+        <div class="sb-done-hero">${icon('check-circle-fill')}<div><h2>You're registered for ${D.termShort}.</h2><p>All ${cur.length} course sections went through at your ${D.registrationOpens.split(',')[0].slice(0,5)} appointment and your seats are held.</p></div></div>
         <div class="sb-done-stats">
           <div><span>Confirmation</span><b>${conf}</b></div>
           <div><span>Credit Hours</span><b>${credits}</b></div>
@@ -608,6 +608,7 @@
     const set=ownSlots(); let a=min,b=min+30, edit=false;
     if(set.has(slotKey(day,min))){ edit=true; a=min; b=min; while(set.has(slotKey(day,a-30))) a-=30; while(set.has(slotKey(day,b+30))) b+=30; b+=30; }
     else b=Math.min(20*60,min+60);
+    document.querySelectorAll('.wd-toast').forEach(t=>t.classList.remove('show'));
     bs={day,a,b,edit,days:new Set([day])};
     const opts=(sel,from,to)=>{ let h=''; for(let m=from;m<=to;m+=30) h+=`<option value="${m}" ${m===sel?'selected':''}>${S.fmt(hmOf(m))}</option>`; return h; };
     const sc=document.getElementById('scrim');
@@ -625,7 +626,7 @@
     if(t.id==='bsSave'){ const a=+document.getElementById('bsStart').value, b=+document.getElementById('bsEnd').value;
       if(b<=a){ toast('Pick an end time after the start time.'); return; } if(!bs.days.size){ toast('Pick at least one day.'); return; }
       bs.days.forEach(d=>{ for(let m=a;m<b;m+=30) set.add(slotKey(d,m)); });
-      const msg=`Blocked ${[...bs.days].map(d=>S.DAY[d]).join(', ')} ${S.fmt(hmOf(a))}–${S.fmt(hmOf(b))}.`; bs=null; closeSheet(); paint={mode:'add',set,moved:true}; endPaint(); toast(msg); return; }
+      const msg=`Blocked ${S.DAY_ORDER.filter(d=>bs.days.has(d)).map(d=>S.DAY[d]).join(', ')} ${S.fmt(hmOf(a))}–${S.fmt(hmOf(b))}.`; bs=null; closeSheet(); paint={mode:'add',set,moved:true}; endPaint(); toast(msg); return; }
     if(t.id==='bsDelete'){ const msg=`Removed ${S.DAY[bs.day]} ${S.fmt(hmOf(bs.a))}–${S.fmt(hmOf(bs.b))}.`; bs=null; closeSheet(); paint={mode:'remove',set,moved:true}; endPaint(); toast(msg); }
   });
   function endPaint(){ last=null; if(!paint) return; document.querySelectorAll('.sb-week.painting').forEach(g=>g.classList.remove('painting')); const blocks=slotsToBlocks(paint.set); paint=null; state.prefs.blocks=blocks; resetPicks(); save(); render(true); }
