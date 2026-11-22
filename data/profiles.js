@@ -275,7 +275,9 @@
     const ap=document.getElementById('appointments'); if(ap) ap.innerHTML=`${rd}<br>${rt.replace(' ','')}<small>${D.term}</small>`;
     // Academics: advisor, current classes, program; Hudson-only records become a pointer to the builder
     document.querySelectorAll('.wd-kv').forEach(k=>{ if(/Simecek/.test(k.textContent)) k.innerHTML=`<b>${p.student.advisor.name}</b><span>${p.student.advisor.title} · ${p.student.advisor.office}</span>`; });
-    const cls=[...document.querySelectorAll('.wd-class')]; if(cls.length){ const ip=D.flatReqs.filter(i=>i.status==='inprogress'&&/^[A-Z]{3,4} \d{5}$/.test(i.course)); cls.forEach((c,i)=>{ if(i<ip.length) c.innerHTML=`<div><b>${ip[i].course} - ${ip[i].title.toUpperCase()}</b>Fall 2026</div><span class="u">${ip[i].h}</span>`; else c.remove(); }); }
+    const ip=D.flatReqs.filter(i=>i.status==='inprogress'&&/^[A-Z]{3,4} \d{5}$/.test(i.course));
+    document.querySelectorAll('td').forEach(td=>{ if(/ACCT 20203-006/.test(td.textContent)) td.innerHTML=ip.map(i=>`<a href="#" data-wd="the course section page">${i.course}-001 - ${i.title.toUpperCase()}</a>`).join(''); });
+    const cls=[...document.querySelectorAll('.wd-class')]; if(cls.length){ cls.forEach((c,i)=>{ if(i<ip.length) c.innerHTML=`<div><b>${ip[i].course} - ${ip[i].title.toUpperCase()}</b>Fall 2026</div><span class="u">${ip[i].h}</span>`; else c.remove(); }); }
     document.querySelectorAll('.wd-prog-h span:last-child').forEach(h=>{ h.textContent=`University of Arkansas, Fayetteville - ${p.student.degree} (${p.student.college})`; });
     const note=`<p class="sb-sample-note">${p.student.name} is a sample student, so this record isn't filled in. See ${p.student.name}'s worksheet in <a href="builder.html#needs">Degree Requirements</a>.</p>`;
     ['courses','progress','notes'].forEach(id=>{ const sec=document.getElementById(id); if(!sec) return; [...sec.children].forEach(ch=>{ if(!/^H2$/.test(ch.tagName)) ch.remove(); }); sec.insertAdjacentHTML('beforeend',note); });

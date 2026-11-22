@@ -1272,7 +1272,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 /* touch: the calendar paints, the side strips scroll */
 @media (pointer:coarse){
   .sb-week.edit .col,.sb-week.edit .cell{touch-action:none}
-  .sb-blockbox{position:relative;padding-left:0!important;padding-right:30px!important}
-  .sb-blockbox::after{content:"";position:absolute;top:0;bottom:0;right:0;width:22px;border-radius:11px;background:repeating-linear-gradient(to bottom,#e9ecee 0 2px,transparent 2px 10px) center/4px 100% no-repeat,#f6f7f8}
+  .sb-blockbox{position:relative;padding-left:0!important;padding-right:38px!important}
+  .sb-blockbox::after{content:"";position:absolute;top:0;bottom:0;right:0;width:38px;border-radius:11px;background:repeating-linear-gradient(to bottom,#e9ecee 0 2px,transparent 2px 10px) center/4px 100% no-repeat,#f6f7f8}
   .sb-blockbox .sb-week .times{background:#f6f7f8;border-radius:11px 0 0 11px}
 }
