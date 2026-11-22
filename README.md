@@ -8,7 +8,7 @@ A 1:1 recreation of the University of Arkansas Workday Student shell (measured f
 tenant on 2026-11-03) with the McMillon x Workday **Schedule Builder** dropped in where it
 would really live: Academics Hub → Planning and Registration.
 
-Live: https://y3t1m.github.io/workday-schedule-builder/
+Live: https://workday.hudsontinch.com/ (the old y3t1m.github.io/workday-schedule-builder/ address redirects here)
 
 ## What it does
 
