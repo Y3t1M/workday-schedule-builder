@@ -1053,7 +1053,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 @media (max-width:700px){.sb-blockbox{border:0;padding:0}}
 
 /* ---------- wide screens: the design's frame ---------- */
-@media (min-width:1100px){
+@media (min-width:1280px){
   body.sb-page{--pt-h:0px;--wd-brand:#ab0831;--wd-header-h:60px;--wd-nav-w:72px}
   body.sb-page .pt-banner{display:none}
   .sb-page .wd-task-head{padding-left:41px}
@@ -1117,7 +1117,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 }
 
 /* ---------- phones and tablets: the design's top-bar layout ---------- */
-@media (max-width:1099px){
+@media (max-width:1279px){
   body.sb-page{--wd-brand:#ab0831}
   .sb-page .wd-hub-body{padding:0 12px 104px}
   .sb-mainc{background:#fff;border-radius:0 0 16px 16px;padding:20px 16px 12px;min-width:0}
@@ -1146,7 +1146,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 }
 @media (max-width:1000px){.wd-rail.is-collapsed ~ div .sb-foot{left:0}}
 .sb-week .times span{white-space:nowrap}
-@media (max-width:1099px){.sb-prefrow{margin-top:20px}}
+@media (max-width:1279px){.sb-prefrow{margin-top:20px}}
 /* phones: worksheet rows as name + hours/pill/chevron, then a full-width bar */
 @media (max-width:700px){
   .sb-ws-g>summary{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto 20px;align-items:center;gap:6px 8px!important}
@@ -1159,7 +1159,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
   .sb-ws-g summary .n small,.sb-ws-g summary .hrs,.sb-ws-g summary .left{font-size:12px!important;line-height:16px}
 }
 /* laptops with the Academics rail opened: one card, step bar on top, no right column */
-@media (min-width:1100px) and (max-width:1399px){
+@media (min-width:1280px) and (max-width:1399px){
   .wd-rail:not(.is-collapsed) ~ div .sb-frame{grid-template-columns:minmax(0,1fr)}
   .wd-rail:not(.is-collapsed) ~ div .sb-side{display:none}
   .wd-rail:not(.is-collapsed) ~ div .sb-frame .sb-steps2{display:flex}
@@ -1178,7 +1178,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 .sb-box .sb-prompt-box:focus-within{outline:0}
 .sb-box .sb-prompt-box input:focus{outline:2px solid #0875e1;outline-offset:0}
 .sb-credlegend{color:#727f89}
-@media (min-width:1100px){
+@media (min-width:1280px){
   .sb-start2 dt{color:#727f89!important}
   .sb-start2 .sb-tile2 h3,.sb-start2 dd{color:#333!important}
   .sb-vsteps li:not(:last-child)::before{left:8.5px;width:3px;top:3px;height:80px;background:#b7b8ba}
@@ -1198,12 +1198,12 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
   .sb-page .wd-rail-head > .wd-icon{color:#333}
 }
 /* laptops with the Academics rail opened: bring the demo notice back as the top banner */
-@media (min-width:1100px) and (max-width:1399px){
+@media (min-width:1280px) and (max-width:1399px){
   body.sb-page:has(.wd-rail:not(.is-collapsed)){--pt-h:36px}
   body.sb-page:has(.wd-rail:not(.is-collapsed)) .pt-banner{display:flex}
 }
 /* ---- phone polish: course list instead of a sideways table, less chrome, flatter boxes ---- */
-@media (max-width:1099px){ .sb-page .wd-rail-mobile{display:none} }
+@media (max-width:1279px){ .sb-page .wd-rail-mobile{display:none} }
 @media (max-width:700px){
   .sb-wstable thead{display:none!important}
   .sb-wstable tbody{display:block!important;min-width:0!important;width:100%!important}
@@ -1220,7 +1220,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 }
 /* ---- all-device pass ---- */
 .wd-cal-scroll{max-height:none!important;overflow:visible!important;padding-right:0!important}
-@media (max-width:1099px){
+@media (max-width:1279px){
   .sb-ws li .s,.sb-ws li.hd .s{font-size:12px}
   .sb-ws-g summary .n small,.sb-ws-g summary .hrs,.sb-ws-g summary .hrs b,.sb-ws-g summary .left{font-size:12px!important}
   .sb-week:not(.mini) .times span,.sb-week:not(.mini) .ev b,.sb-week:not(.mini) .ev i{font-size:12px}
@@ -1276,3 +1276,7 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
   .sb-blockbox::after{content:"";position:absolute;top:0;bottom:0;right:0;width:38px;border-radius:11px;background:repeating-linear-gradient(to bottom,#e9ecee 0 2px,transparent 2px 10px) center/4px 100% no-repeat,#f6f7f8}
   .sb-blockbox .sb-week .times{background:#f6f7f8;border-radius:11px 0 0 11px}
 }
+/* device review: tablets, spanned Surface Duo and landscape phones */
+@media (max-width:1279px){ .sb-steps2 .lbl{font-size:12px!important} }
+.sb-ws-g summary .left{font-size:11px}
+@media (max-width:340px){.sb-week .ev b{font-size:11px;letter-spacing:-.2px}}
