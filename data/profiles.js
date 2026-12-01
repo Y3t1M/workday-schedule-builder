@@ -11,7 +11,7 @@
         majors:[{name:'Marketing', conc:'Digital Marketing'}], minor:'None declared', minorShort:'None declared',
         catalog:'2026-27', expectedGrad:'May 2030', college:'Sam M. Walton College of Business',
         advisor:{name:'Taylor Brooks', first:'Taylor', title:'Academic Advisor, Walton Undergraduate Advising', office:'WCOB 140', email:'tbrooks@example.edu'},
-        work:{label:'UREC Front Desk', job:'UREC Front Desk', source:'Workday Time Tracking · UREC student worker', days:['M','W'], start:'17:30', end:'20:30'}},
+        work:{label:'UREC Front Desk', job:'UREC Front Desk', source:'Workday Time Tracking · UREC student worker', days:['M','W'], start:'17:00', end:'20:00'}},
       requirements:[
         {group:'Pre-Business Core', hours:41, note:'Must be complete before any 30000/40000-level business course.', items:[
           {course:'ENGL 10103', title:'Composition I', h:3, status:'inprogress', term:'Fall 2026'},
@@ -131,7 +131,7 @@
         majors:[{name:'Computer Science', conc:'Software Engineering'}], minor:'Data Science', minorShort:'Data Science',
         catalog:'2025-26', expectedGrad:'May 2029', college:'College of Engineering',
         advisor:{name:'Morgan Reyes', first:'Morgan', title:'Academic Advisor, Computer Science and Computer Engineering', office:'JBHT 504', email:'mreyes@example.edu'},
-        work:{label:'Library Desk', job:'Mullins Library Help Desk', source:'Workday Time Tracking · Library student worker', days:['M','W'], start:'18:00', end:'21:00'}},
+        work:{label:'Desk Shift', job:'Mullins Library Help Desk', source:'Workday Time Tracking · Library student worker', days:['M','W'], start:'17:30', end:'20:00'}},
       requirements:[
         {group:'Computer Science Core', hours:24, note:'Data Structures opens up the 30000-level courses.', items:[
           {course:'CSCE 13103', title:'Programming Foundations I', h:3, status:'done'},

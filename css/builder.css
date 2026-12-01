@@ -1280,3 +1280,5 @@ details.sb-spread[open] > summary .chev{transform:rotate(180deg)}
 @media (max-width:1279px){ .sb-steps2 .lbl{font-size:12px!important} }
 .sb-ws-g summary .left{font-size:11px}
 @media (max-width:340px){.sb-week .ev b{font-size:11px;letter-spacing:-.2px}}
+.sb-week .col{overflow:hidden}
+@media (max-width:340px){.sb-week{grid-template-columns:34px repeat(var(--days,5),1fr)!important}.sb-week .ev{padding:2px 1px 2px 2px!important}.sb-week .ev b{letter-spacing:-.4px}}
